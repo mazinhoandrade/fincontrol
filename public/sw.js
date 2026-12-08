@@ -1,11 +1,11 @@
-const CACHE_NAME = 'fincontrol-static-v1';
+const CACHE_NAME = 'fincontrol-static-v2';
 const OFFLINE_URL = '/offline.html';
 
 const PRECACHE_URLS = [
   OFFLINE_URL,
   '/icons/icon-192x192.png',
   '/icons/icon-512x512.png',
-  '/icons/apple-touch-icon.png',
+  '/apple-touch-icon.png',
   '/favicon.ico',
 ];
 
@@ -41,6 +41,7 @@ function isStaticAsset(pathname) {
   return (
     pathname.startsWith('/_next/static/') ||
     pathname.startsWith('/icons/') ||
+    pathname === '/apple-touch-icon.png' ||
     pathname === '/favicon.ico' ||
     pathname === '/manifest.webmanifest' ||
     pathname === '/offline.html'
@@ -64,13 +65,29 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first for page navigations with offline fallback
+  // Network-first for page navigations with Safari-safe redirect handling and offline fallback
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request).catch(async () => {
-        const cached = await caches.match(OFFLINE_URL);
-        return cached || Response.error();
-      })
+      (async () => {
+        try {
+          const response = await fetch(request);
+          if (response.type === 'opaqueredirect') {
+            const followed = await fetch(request.url, { redirect: 'follow' });
+            if (!followed.redirected) {
+              return followed;
+            }
+            return new Response(followed.body, {
+              status: followed.status,
+              statusText: followed.statusText,
+              headers: followed.headers,
+            });
+          }
+          return response;
+        } catch {
+          const cached = await caches.match(OFFLINE_URL);
+          return cached || Response.error();
+        }
+      })()
     );
     return;
   }

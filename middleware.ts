@@ -33,8 +33,8 @@ export const config = {
      * - api/auth (auth endpoints)
      * - _next/static (static files)
      * - _next/image (image optimization files)
-     * - favicon.ico, manifest.webmanifest, sw.js, offline.html, icons/ (PWA & metadata files)
+     * - favicon.ico, apple-touch-icon.png, manifest.webmanifest, sw.js, offline.html, icons/ (PWA & metadata files)
      */
-    '/((?!api/auth|_next/static|_next/image|favicon\\.ico|manifest\\.webmanifest|sw\\.js|offline\\.html|icons/).*)',
+    '/((?!api/auth|_next/static|_next/image|favicon\\.ico|apple-touch-icon.*|manifest\\.webmanifest|manifest\\.json|sw\\.js|offline\\.html|icons/).*)',
   ],
 };
