@@ -3,11 +3,11 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useFinance } from '@/context/FinanceContext';
+import { usePwa } from '@/components/PwaProvider';
 import { useSession, signOut } from '@/lib/auth-client';
 import { ActiveTab, TransactionType } from '@/lib/types';
 import {
   Bell,
-  Plus,
   ArrowUpRight,
   ArrowDownLeft,
   ReceiptText,
@@ -19,6 +19,7 @@ import {
   Landmark,
   LogOut,
   Loader2,
+  Download,
 } from 'lucide-react';
 import { TransactionModal } from './modals/TransactionModal';
 import { BillModal } from './modals/BillModal';
@@ -35,6 +36,7 @@ export function Header({ onOpenNotifications }: HeaderProps) {
     overdueBillsCount,
     isDbConnected,
   } = useFinance();
+  const { canInstall, promptInstall } = usePwa();
 
   const router = useRouter();
   const { data: session } = useSession();
@@ -287,6 +289,19 @@ export function Header({ onOpenNotifications }: HeaderProps) {
 
             {/* Mobile Drawer Bottom: User Profile & Logout */}
             <div className="pt-4 border-t border-zinc-800 space-y-3">
+              {canInstall && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    promptInstall();
+                  }}
+                  className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold bg-indigo-600/15 hover:bg-indigo-600/25 text-indigo-300 border border-indigo-500/30 transition-all cursor-pointer"
+                >
+                  <Download className="w-4 h-4 text-indigo-400" />
+                  <span>Instalar App</span>
+                </button>
+              )}
               <div className="flex items-center gap-3 px-1">
                 {session?.user?.image ? (
                   <img

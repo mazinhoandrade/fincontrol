@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { useFinance } from '@/context/FinanceContext';
+import { usePwa } from '@/components/PwaProvider';
 import { ActiveTab } from '@/lib/types';
 import { formatCurrency } from '@/lib/utils';
 import {
@@ -9,11 +10,10 @@ import {
   ArrowLeftRight,
   ReceiptText,
   Landmark,
-  Tags,
   Bell,
   Sparkles,
-  TrendingUp,
   ShieldCheck,
+  Download,
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -21,6 +21,7 @@ interface SidebarProps {
 }
 
 export function Sidebar({ onOpenNotifications }: SidebarProps) {
+  const { canInstall, promptInstall } = usePwa();
   const {
     activeTab,
     setActiveTab,
@@ -126,6 +127,16 @@ export function Sidebar({ onOpenNotifications }: SidebarProps) {
 
       {/* Bottom Balance Card & Utilities */}
       <div className="space-y-3 pt-4 border-t border-zinc-800/80">
+        {canInstall && (
+          <button
+            type="button"
+            onClick={promptInstall}
+            className="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-indigo-600/15 hover:bg-indigo-600/25 text-indigo-300 border border-indigo-500/30 transition-all cursor-pointer"
+          >
+            <Download className="w-4 h-4 text-indigo-400" />
+            <span>Instalar App</span>
+          </button>
+        )}
         {/* Quick balance card */}
         <div className="p-3.5 bg-gradient-to-br from-zinc-900 to-zinc-950 border border-zinc-800 rounded-2xl">
           <div className="flex items-center justify-between text-zinc-400 text-[11px]">

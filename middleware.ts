@@ -33,8 +33,8 @@ export const config = {
      * - api/auth (auth endpoints)
      * - _next/static (static files)
      * - _next/image (image optimization files)
-     * - favicon.ico, sitemap.xml, robots.txt (metadata files)
+     * - favicon.ico, manifest.webmanifest, sw.js, offline.html, icons/ (PWA & metadata files)
      */
-    '/((?!api/auth|_next/static|_next/image|favicon.ico).*)',
+    '/((?!api/auth|_next/static|_next/image|favicon\\.ico|manifest\\.webmanifest|sw\\.js|offline\\.html|icons/).*)',
   ],
 };
